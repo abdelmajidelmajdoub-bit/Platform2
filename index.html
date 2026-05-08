@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FOS-IA – Formation Téléconseiller Bilingue en Ligne</title>
+<meta name="description" content="FOS-IA : Plateforme de formation pour téléconseiller bilingue. 4 modules pédagogiques, exercices interactifs, correction automatique et feedback pseudo-IA.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/premium.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#6C5CE7;--primary-dark:#5A4BD1;--secondary:#00B894;--accent:#FD79A8;--dark:#2D3436;--light:#F8F9FA;--gray:#636E72;--white:#FFFFFF;--shadow:0 4px 20px rgba(108,92,231,0.12);--radius:12px;--bg:#F8F9FA;--card:#FFFFFF;--text:#2D3436;--text2:#636E72;--border:rgba(108,92,231,0.08);--nav-bg:rgba(255,255,255,0.95)}
+[data-theme="dark"]{--bg:#1a1a2e;--card:#16213e;--light:#1a1a2e;--white:#16213e;--dark:#e0e0e0;--text:#e0e0e0;--text2:#a0a0b0;--gray:#a0a0b0;--border:rgba(108,92,231,0.2);--nav-bg:rgba(22,33,62,0.95);--shadow:0 4px 20px rgba(0,0,0,0.3)}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+.theme-toggle{background:none;border:2px solid var(--border);border-radius:50px;padding:.4rem .8rem;cursor:pointer;font-size:1rem;color:var(--text);transition:all .3s;display:flex;align-items:center;gap:.3rem}
+.theme-toggle:hover{border-color:var(--primary);transform:scale(1.05)}
+a{text-decoration:none;color:inherit;transition:all .3s}
+
+/* NAV */
+.nav{position:fixed;top:0;width:100%;background:var(--nav-bg);backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid var(--border);padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;transition:background .3s}
+.nav-logo{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-weight:500;font-size:.9rem;color:var(--gray);position:relative}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white)!important;padding:.6rem 1.4rem;border-radius:50px;font-weight:600}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(108,92,231,0.4)}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{width:25px;height:2px;background:var(--dark);transition:.3s}
+
+/* HERO */
+.hero{margin-top:70px;padding:5rem 2rem;background:linear-gradient(135deg,#6C5CE7 0%,#a29bfe 50%,#fd79a8 100%);color:var(--white);text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:30px 30px;animation:drift 20s linear infinite}
+@keyframes drift{to{transform:translate(30px,30px)}}
+.hero-content{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);padding:.4rem 1.2rem;border-radius:50px;font-size:.8rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:2.8rem;font-weight:800;line-height:1.2;margin-bottom:1rem}
+.hero p{font-size:1.1rem;opacity:.9;max-width:600px;margin:0 auto 2rem}
+.hero-btn{display:inline-block;background:var(--white);color:var(--primary);padding:.9rem 2.5rem;border-radius:50px;font-weight:700;font-size:1rem;box-shadow:0 8px 30px rgba(0,0,0,0.15);transition:all .3s}
+.hero-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 40px rgba(0,0,0,0.2)}
+
+/* SHARE BAR */
+.share-bar{display:flex;align-items:center;gap:1rem;padding:1rem 2rem;max-width:900px;margin:-1.5rem auto 0;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;z-index:2}
+.share-bar span{font-size:.85rem;font-weight:600;color:var(--gray)}
+.share-bar a{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.85rem;transition:transform .2s}
+.share-bar a:hover{transform:scale(1.15)}
+.s-fb{background:#1877F2}.s-tw{background:#1DA1F2}.s-li{background:#0A66C2}.s-wa{background:#25D366}.s-tg{background:#0088CC}
+
+/* CONTENT ARTICLE */
+.article-wrap{max-width:900px;margin:3rem auto;padding:0 2rem}
+.article-wrap h2{font-size:1.7rem;font-weight:800;margin:2.5rem 0 1rem;color:var(--primary);position:relative;padding-left:1rem;border-left:4px solid var(--primary)}
+.article-wrap h3{font-size:1.3rem;font-weight:700;margin:2rem 0 .8rem;color:var(--dark)}
+.article-wrap p{color:var(--gray);margin-bottom:1.2rem;font-size:1rem}
+.article-wrap ul{list-style:none;margin-bottom:1.5rem}
+.article-wrap ul li{padding:.5rem 0 .5rem 1.8rem;position:relative;color:var(--gray)}
+.article-wrap ul li::before{content:'✓';position:absolute;left:0;color:var(--secondary);font-weight:700}
+
+/* FEATURES GRID */
+.features{padding:4rem 2rem;background:var(--white)}
+.features-title{text-align:center;font-size:2rem;font-weight:800;margin-bottom:.5rem}
+.features-sub{text-align:center;color:var(--gray);margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.feature-card{background:var(--light);border:1px solid rgba(108,92,231,0.08);border-radius:var(--radius);padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--primary)}
+.feature-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--white);margin-bottom:1rem}
+.fi-1{background:linear-gradient(135deg,#6C5CE7,#a29bfe)}
+.fi-2{background:linear-gradient(135deg,#00B894,#55efc4)}
+.fi-3{background:linear-gradient(135deg,#FD79A8,#fab1a0)}
+.fi-4{background:linear-gradient(135deg,#FDCB6E,#f39c12)}
+.fi-5{background:linear-gradient(135deg,#0984e3,#74b9ff)}
+.fi-6{background:linear-gradient(135deg,#e17055,#d63031)}
+.feature-card h4{font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+.feature-card p{font-size:.9rem;color:var(--gray);line-height:1.6}
+
+/* MODULES */
+.modules{padding:4rem 2rem;background:linear-gradient(180deg,#f8f9fa,#fff)}
+.modules-title{text-align:center;font-size:2rem;font-weight:800;margin-bottom:2.5rem}
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.module-card{text-align:center;padding:2rem 1.5rem;border-radius:var(--radius);background:var(--white);box-shadow:0 2px 15px rgba(0,0,0,0.06);transition:all .3s;cursor:pointer;border:2px solid transparent}
+.module-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow)}
+.module-num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;margin:0 auto 1rem}
+.module-card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem}
+.module-card p{font-size:.82rem;color:var(--gray)}
+
+/* CTA */
+.cta-section{padding:4rem 2rem;text-align:center;background:linear-gradient(135deg,var(--primary),#a29bfe);color:var(--white);position:relative}
+.cta-section h2{font-size:2rem;font-weight:800;margin-bottom:1rem}
+.cta-section p{opacity:.9;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btn{display:inline-block;background:var(--white);color:var(--primary);padding:1rem 2.5rem;border-radius:50px;font-weight:700;font-size:1.05rem;box-shadow:0 8px 25px rgba(0,0,0,0.15);transition:all .3s}
+.cta-btn:hover{transform:translateY(-3px) scale(1.03)}
+
+/* RELATED POSTS */
+.related{padding:4rem 2rem;background:var(--white)}
+.related-title{text-align:center;font-size:1.8rem;font-weight:800;margin-bottom:2.5rem}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.related-card{border-radius:var(--radius);overflow:hidden;background:var(--light);box-shadow:0 2px 12px rgba(0,0,0,0.05);transition:all .3s}
+.related-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.related-img{height:160px;background-size:cover;background-position:center;position:relative}
+.related-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.3),transparent)}
+.related-body{padding:1.2rem}
+.related-date{font-size:.75rem;color:var(--primary);font-weight:600;margin-bottom:.4rem}
+.related-body h4{font-size:.95rem;font-weight:700;line-height:1.4}
+
+/* FOOTER */
+.footer{background:var(--dark);color:rgba(255,255,255,0.7);padding:3rem 2rem 1.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;max-width:1100px;margin:0 auto 2rem}
+.footer-col h5{color:var(--white);font-size:.95rem;font-weight:700;margin-bottom:1rem}
+.footer-col a{display:block;font-size:.85rem;padding:.3rem 0;transition:color .2s}
+.footer-col a:hover{color:var(--primary)}
+.footer-col p{font-size:.85rem;line-height:1.7}
+.footer-social{display:flex;gap:.8rem;margin-top:1rem}
+.footer-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:var(--white);transition:all .2s}
+.footer-social a:hover{background:var(--primary);transform:scale(1.1)}
+.footer-bottom{text-align:center;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);font-size:.8rem}
+
+/* COOKIE */
+.cookie-bar{position:fixed;bottom:0;left:0;right:0;background:var(--dark);color:var(--white);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:9999;transform:translateY(0);transition:transform .4s}
+.cookie-bar.hidden{transform:translateY(100%)}
+.cookie-bar p{font-size:.82rem;opacity:.85;flex:1}
+.cookie-btns{display:flex;gap:.6rem}
+.cookie-btns button{padding:.5rem 1.2rem;border:none;border-radius:50px;font-weight:600;font-size:.8rem;cursor:pointer;transition:all .2s}
+.cookie-accept{background:var(--primary);color:var(--white)}
+.cookie-decline{background:rgba(255,255,255,0.15);color:var(--white)}
+
+/* TABLET */
+@media(max-width:1024px){
+.hero h1{font-size:2.2rem}
+.features-grid{grid-template-columns:repeat(2,1fr)}
+.modules-grid{grid-template-columns:repeat(3,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* MOBILE */
+@media(max-width:768px){
+.nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);flex-direction:column;justify-content:center;align-items:center;gap:2rem}
+.nav-links.active{display:flex}
+.hamburger{display:flex}
+.hero h1{font-size:1.6rem}
+.hero p{font-size:.95rem}
+.hero{padding:3rem 1.5rem}
+.share-bar{flex-wrap:wrap;margin:-.5rem 1rem 0}
+.features-grid,.modules-grid,.related-grid{grid-template-columns:1fr}
+.features-title,.modules-title,.related-title{font-size:1.5rem}
+.cta-section h2{font-size:1.5rem}
+.article-wrap h2{font-size:1.3rem}
+.footer-grid{grid-template-columns:1fr}
+.cookie-bar{flex-direction:column;text-align:center}
+}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);z-index:10000;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.active{display:flex}
+.modal-content{background:var(--white);border-radius:16px;width:100%;max-width:800px;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{padding:1.5rem 2rem;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:1;border-radius:16px 16px 0 0}
+.modal-header h2{font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.modal-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--light);cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:var(--primary);color:var(--white)}
+.modal-body{padding:1.5rem 2rem 2rem}
+.exercise-card{background:var(--light);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;border:2px solid transparent;transition:border-color .3s}
+.exercise-card.correct{border-color:var(--secondary);background:rgba(0,184,148,0.05)}
+.exercise-card.wrong{border-color:#e17055;background:rgba(225,112,85,0.05)}
+.exercise-num{font-size:.75rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem}
+.exercise-q{font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--dark)}
+.exercise-options{display:flex;flex-direction:column;gap:.5rem}
+.exercise-opt{padding:.7rem 1rem;border-radius:8px;border:2px solid #e0e0e0;cursor:pointer;font-size:.9rem;transition:all .2s;background:var(--white)}
+.exercise-opt:hover{border-color:var(--primary);background:rgba(108,92,231,0.04)}
+.exercise-opt.selected{border-color:var(--primary);background:rgba(108,92,231,0.08);font-weight:600}
+.exercise-opt.opt-correct{border-color:var(--secondary)!important;background:rgba(0,184,148,0.1)!important}
+.exercise-opt.opt-wrong{border-color:#e17055!important;background:rgba(225,112,85,0.1)!important}
+.exercise-opt.disabled{pointer-events:none;opacity:.7}
+.exercise-feedback{margin-top:.8rem;padding:.7rem 1rem;border-radius:8px;font-size:.85rem;font-weight:500;display:none}
+.exercise-feedback.show{display:block}
+.exercise-feedback.fb-correct{background:rgba(0,184,148,0.1);color:#00796b}
+.exercise-feedback.fb-wrong{background:rgba(225,112,85,0.1);color:#c0392b}
+.exercise-input{width:100%;padding:.7rem 1rem;border:2px solid #e0e0e0;border-radius:8px;font-size:.9rem;font-family:'Inter',sans-serif;transition:border-color .2s}
+.exercise-input:focus{outline:none;border-color:var(--primary)}
+.exercise-btn{display:inline-block;padding:.6rem 1.5rem;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);border:none;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.exercise-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(108,92,231,0.3)}
+.modal-score{text-align:center;padding:1.5rem;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius);color:var(--white);margin-top:1rem;display:none}
+.modal-score h3{font-size:1.5rem;font-weight:800;margin-bottom:.3rem}
+.modal-score p{opacity:.9;font-size:.9rem}
+.score-btn{display:inline-block;margin-top:1rem;padding:.6rem 1.8rem;background:var(--white);color:var(--primary);border:none;border-radius:50px;font-weight:700;cursor:pointer;font-size:.9rem}
+@media(max-width:768px){.modal-content{max-height:95vh;border-radius:12px}.modal-header{padding:1rem 1.2rem}.modal-body{padding:1rem 1.2rem}}
+
+/* DASHBOARD */
+.page{display:none}.page.active{display:block}
+.dash{padding:2rem;max-width:1200px;margin:80px auto 0}
+.dash-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.dash-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;font-weight:800}
+.dash-info h2{font-size:1.4rem;font-weight:800;color:var(--text)}.dash-info p{color:var(--text2);font-size:.85rem}
+.dash-level{display:inline-block;padding:.2rem .8rem;border-radius:50px;font-size:.7rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;margin-top:.3rem}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;text-align:center;transition:all .3s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat-card .stat-icon{font-size:1.5rem;margin-bottom:.5rem}
+.stat-card .stat-val{font-size:1.6rem;font-weight:800;color:var(--text);background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-card .stat-label{font-size:.75rem;color:var(--text2);margin-top:.2rem}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:768px){.dash-grid{grid-template-columns:1fr}}
+.dash-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all .3s}
+.dash-card h3{font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
+
+/* PROGRESS BARS */
+.prog-mod{margin-bottom:1rem}
+.prog-mod .prog-label{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;margin-bottom:.3rem;color:var(--text2)}
+.prog-bar{height:8px;background:var(--bg);border-radius:50px;overflow:hidden}
+.prog-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .8s ease;width:0}
+
+/* CIRCULAR PROGRESS */
+.circ-wrap{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.circ{position:relative;width:80px;height:80px}
+.circ svg{transform:rotate(-90deg);width:80px;height:80px}
+.circ circle{fill:none;stroke-width:6;stroke-linecap:round}
+.circ .bg{stroke:var(--border)}
+.circ .fg{stroke:var(--primary);transition:stroke-dashoffset .8s ease}
+.circ .circ-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:var(--text)}
+.circ .circ-val small{font-size:.55rem;font-weight:500;color:var(--text2)}
+
+/* BADGES */
+.badge-grid{display:flex;flex-wrap:wrap;gap:.8rem}
+.badge{width:56px;height:56px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:2px solid var(--border);transition:all .3s;position:relative;opacity:.4;filter:grayscale(1)}
+.badge.earned{opacity:1;filter:none;border-color:var(--primary);animation:badgePop .5s ease}
+.badge-tip{position:absolute;bottom:-22px;font-size:.55rem;color:var(--text2);white-space:nowrap;font-weight:600}
+@keyframes badgePop{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* HISTORY TABLE */
+.hist-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.hist-table th{text-align:left;padding:.5rem;color:var(--text2);border-bottom:2px solid var(--border);font-weight:600}
+.hist-table td{padding:.5rem;border-bottom:1px solid var(--border);color:var(--text)}
+.hist-table .score-pill{padding:.2rem .6rem;border-radius:50px;font-weight:700;font-size:.7rem}
+.score-high{background:rgba(0,184,148,.15);color:#00b894}
+.score-mid{background:rgba(253,203,110,.2);color:#f39c12}
+.score-low{background:rgba(225,112,85,.15);color:#e17055}
+
+/* MODULE LOCK */
+.module-card.locked{opacity:.5;pointer-events:none;position:relative}
+.module-card.locked::after{content:'🔒';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.5rem}
+
+/* TOAST */
+.toast-container{position:fixed;top:80px;right:20px;z-index:11000;display:flex;flex-direction:column;gap:.5rem}
+.toast{padding:.8rem 1.2rem;border-radius:10px;background:var(--card);border:1px solid var(--border);box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:.85rem;font-weight:500;color:var(--text);animation:toastIn .4s ease;display:flex;align-items:center;gap:.5rem;max-width:320px}
+.toast.success{border-left:4px solid var(--secondary)}.toast.info{border-left:4px solid var(--primary)}.toast.warn{border-left:4px solid #f39c12}
+@keyframes toastIn{from{opacity:0;transform:translateX(100px)}to{opacity:1;transform:translateX(0)}}
+
+/* TIMER */
+.timer-bar{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:var(--bg);border-radius:8px;margin-bottom:1rem;font-weight:600;font-size:.9rem;color:var(--text)}
+.timer-bar .timer-fill{flex:1;height:6px;border-radius:50px;background:var(--border);overflow:hidden}
+.timer-bar .timer-inner{height:100%;background:linear-gradient(90deg,var(--secondary),var(--primary));border-radius:50px;transition:width .3s}
+.timer-bar.urgent{color:#e17055}.timer-bar.urgent .timer-inner{background:linear-gradient(90deg,#e17055,#d63031)}
+
+/* LOGIN MODAL */
+.login-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);z-index:10001;display:none;align-items:center;justify-content:center}
+.login-overlay.active{display:flex}
+.login-box{background:var(--card);border-radius:16px;padding:2.5rem;width:90%;max-width:400px;text-align:center;animation:modalIn .3s ease}
+.login-box h2{font-size:1.4rem;font-weight:800;margin-bottom:.5rem;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.login-box p{font-size:.85rem;color:var(--text2);margin-bottom:1.5rem}
+.login-input{width:100%;padding:.8rem 1rem;border:2px solid var(--border);border-radius:10px;font-size:.9rem;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);margin-bottom:.8rem;transition:border .2s}
+.login-input:focus{outline:none;border-color:var(--primary)}
+.login-btn{width:100%;padding:.8rem;border:none;border-radius:50px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-weight:700;font-size:1rem;cursor:pointer;transition:all .2s}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(108,92,231,.4)}
+
+/* ASSISTANT */
+.assistant-btn{position:fixed;bottom:80px;right:20px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 20px rgba(108,92,231,.4);z-index:9998;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.assistant-btn:hover{transform:scale(1.1)}
+.assistant-panel{position:fixed;bottom:150px;right:20px;width:340px;max-height:420px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.2);z-index:9998;display:none;flex-direction:column;overflow:hidden;animation:modalIn .3s ease}
+.assistant-panel.active{display:flex}
+.assistant-head{padding:1rem;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+.assistant-body{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem}
+.assistant-msg{padding:.6rem .9rem;border-radius:12px;font-size:.82rem;line-height:1.5;max-width:85%}
+.assistant-msg.bot{background:var(--bg);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.assistant-msg.user{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing-dots{display:flex;gap:4px;padding:.6rem .9rem}.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--text2);animation:blink 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* CERTIFICATE */
+.cert-wrap{background:var(--card);border:3px solid var(--primary);border-radius:16px;padding:3rem;text-align:center;max-width:600px;margin:2rem auto;position:relative;overflow:hidden}
+.cert-wrap::before{content:'';position:absolute;inset:8px;border:2px dashed var(--border);border-radius:12px}
+.cert-wrap h2{font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.cert-wrap .cert-name{font-size:1.8rem;font-weight:800;color:var(--text);margin:1rem 0}
+.cert-wrap p{color:var(--text2);font-size:.9rem}
+
+/* DRAG & DROP */
+.dnd-zone{min-height:50px;border:2px dashed var(--border);border-radius:10px;padding:.8rem;display:flex;flex-wrap:wrap;gap:.5rem;transition:all .2s;margin-bottom:.5rem}
+.dnd-zone.over{border-color:var(--primary);background:rgba(108,92,231,.05)}
+.dnd-item{padding:.4rem .9rem;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:.82rem;font-weight:600;cursor:grab;transition:all .2s;user-select:none}
+.dnd-item:active{cursor:grabbing;transform:scale(1.05)}
+.dnd-item.placed{background:var(--secondary);cursor:default}
+.dnd-source{background:var(--bg);border-radius:10px;padding:.8rem;display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.dnd-label{font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:.3rem}
+
+/* DICTATION */
+.dict-area{text-align:center;padding:1.5rem}
+.dict-btn{width:80px;height:80px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:2rem;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(108,92,231,.3)}
+.dict-btn:hover{transform:scale(1.1)}
+.dict-btn.recording{animation:pulse2 1.5s infinite;background:linear-gradient(135deg,#e17055,#d63031)}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(225,112,85,.4)}50%{box-shadow:0 0 0 15px rgba(225,112,85,0)}}
+.dict-result{margin-top:1rem;padding:1rem;background:var(--bg);border-radius:10px;font-size:.9rem;color:var(--text);min-height:60px;text-align:left;border:2px solid var(--border)}
+.dict-ref{margin-top:.8rem;padding:.8rem;background:rgba(108,92,231,.06);border-radius:8px;font-size:.85rem;color:var(--text2)}
+.dict-score{margin-top:.5rem;font-weight:700;font-size:1rem}
+
+/* CHATBOT SIM */
+.chat-sim{display:flex;flex-direction:column;height:400px}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:var(--bg);border-radius:10px;margin-bottom:.8rem}
+.chat-msg{max-width:80%;padding:.6rem .9rem;border-radius:12px;font-size:.85rem;line-height:1.5;animation:fadeMsg .3s ease}
+.chat-msg.client{background:var(--border);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.agent{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg.system{background:rgba(253,203,110,.15);color:var(--text);align-self:center;font-size:.75rem;font-weight:600;border-radius:8px}
+@keyframes fadeMsg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.chat-choices{display:flex;flex-direction:column;gap:.4rem}
+.chat-choice{padding:.6rem 1rem;border:2px solid var(--border);border-radius:10px;cursor:pointer;font-size:.85rem;transition:all .2s;background:var(--card);color:var(--text)}
+.chat-choice:hover{border-color:var(--primary);background:rgba(108,92,231,.05)}
+.chat-choice.correct-choice{border-color:var(--secondary);background:rgba(0,184,148,.1)}
+.chat-choice.wrong-choice{border-color:#e17055;background:rgba(225,112,85,.1)}
+
+/* ADMIN */
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1.5rem}
+.admin-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.admin-card h3{font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.admin-bar{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.admin-bar-label{font-size:.75rem;color:var(--text2);width:80px}
+.admin-bar-fill{flex:1;height:20px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative}
+.admin-bar-inner{height:100%;border-radius:6px;transition:width .6s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:.65rem;font-weight:700;color:#fff}
+.admin-users-list{max-height:200px;overflow-y:auto}
+.admin-user-row{display:flex;align-items:center;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.admin-user-row .rank{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.7rem}
+.api-code{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:monospace;font-size:.75rem;color:var(--text);overflow-x:auto;white-space:pre;margin-top:.5rem}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader"><div class="preloader-ring"></div></div>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+<div class="nav-logo">FOS-IA</div>
+<div class="nav-links" id="navLinks">
+<a href="javascript:void(0)" onclick="showPage('landing')">Accueil</a>
+<a href="#features">Fonctionnalités</a>
+<a href="#modules">Modules</a>
+<a href="javascript:void(0)" onclick="showPage('dashboard')">Dashboard</a>
+<a href="javascript:void(0)" onclick="showPage('admin')">Admin</a>
+<a href="#contact">Contact</a>
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" id="themeBtn">🌙</button>
+<a href="javascript:void(0)" class="nav-cta" id="loginNavBtn" onclick="showLogin()">Connexion</a>
+</div>
+<div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')">
+<span></span><span></span><span></span>
+</div>
+</nav>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- LANDING PAGE -->
+<div class="page active" id="landingPage">
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="hero-badge">🎓 FOS-IA · Téléconseiller Bilingue</div>
+<h1>Devenez Téléconseiller Bilingue grâce au Français sur Objectifs Spécifiques & l'IA</h1>
+<p>Une plateforme FOS-IA complète : 4 modules pédagogiques, exercices interactifs, correction automatique et feedback pseudo-IA — conçue pour les téléconseillers bilingues.</p>
+<div style="display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap">
+<div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);padding:.5rem 1.2rem;border-radius:10px;font-size:.85rem"><span style="opacity:.7">Réalisé par</span><br><strong>Abdelmajid EL MAJDOUB</strong></div>
+<div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);padding:.5rem 1.2rem;border-radius:10px;font-size:.85rem"><span style="opacity:.7">Encadré par</span><br><strong>Pr. Driss ELOMARI</strong></div>
+</div>
+<a href="#features" class="hero-btn">Découvrir la plateforme →</a>
+</div>
+</section>
+
+<!-- SHARE BAR -->
+<div class="share-bar">
+<span>Partager :</span>
+<a href="#" class="s-fb"><i class="fab fa-facebook-f"></i></a>
+<a href="#" class="s-tw"><i class="fab fa-twitter"></i></a>
+<a href="#" class="s-li"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" class="s-wa"><i class="fab fa-whatsapp"></i></a>
+<a href="#" class="s-tg"><i class="fab fa-telegram-plane"></i></a>
+</div>
+
+<!-- ARTICLE CONTENT -->
+<section class="article-wrap" id="article">
+<h2>FOS-IA pour Téléconseiller Bilingue</h2>
+<p>Notre plateforme FOS-IA propose un système complet de Français sur Objectifs Spécifiques conçu spécifiquement pour les téléconseillers bilingues. Que vous soyez en formation initiale ou en reconversion vers les métiers du centre d'appel, notre parcours intelligent vous accompagne avec des mises en situation réalistes et un feedback pseudo-IA personnalisé.</p>
+
+<h3>Une approche adaptée au métier de téléconseiller</h3>
+<p>Le système FOS-IA répond au besoin concret des centres d'appel francophones au Maroc. La plateforme cible les compétences clés du téléconseiller bilingue : accueil téléphonique, gestion de réclamations, argumentation commerciale, rédaction d'e-mails professionnels et compréhension de scripts d'appel en français.</p>
+<p>Les contenus sont alignés sur les exigences du marché offshore marocain, avec des simulations d'appels, des jeux de rôle client-agent et des exercices ancrés dans le quotidien du téléconseiller bilingue.</p>
+
+<h3>Un accompagnement intelligent par pseudo-IA</h3>
+<p>Le moteur FOS-IA analyse vos réponses en temps réel et génère un feedback pseudo-IA détaillé, adapté au contexte du téléconseiller bilingue. Chaque exercice est corrigé automatiquement avec des explications contextuelles pour vous aider à perfectionner votre français professionnel.</p>
+<ul>
+<li>Correction automatique instantanée de tous les exercices</li>
+<li>Feedback détaillé avec explications contextuelles</li>
+<li>Analyse pédagogique simulée de votre progression</li>
+<li>Recommandations personnalisées selon votre niveau</li>
+<li>Suivi de performance par module et par compétence</li>
+</ul>
+
+<h3>Des exercices interactifs orientés métier</h3>
+<p>Chaque module intègre des exercices interactifs pensés pour le téléconseiller bilingue : QCM sur le vocabulaire du centre d'appel, simulations de scripts, production d'e-mails professionnels et compréhension de consignes client. Un apprentissage 100% orienté métier.</p>
+
+<h3>L'importance de la régularité</h3>
+<p>Quelle que soit votre niveau de départ, la clé de la réussite réside dans la pratique régulière. Notre plateforme vous accompagne avec un tableau de bord de progression, des rappels personnalisés et une analyse pédagogique simulée qui vous aide à identifier vos points forts et axes d'amélioration.</p>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+<h2 class="features-title fade-up">Ce que notre plateforme vous offre</h2>
+<p class="features-sub fade-up">Une suite complète d'outils pédagogiques pour maîtriser le FOS</p>
+<div class="features-grid">
+<div class="feature-card fade-up">
+<div class="feature-icon fi-1"><i class="fas fa-brain"></i></div>
+<h4>Système FOS-IA</h4>
+<p>Un système FOS-IA complet dédié à la formation des téléconseillers bilingues du marché offshore.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-2"><i class="fas fa-book-open"></i></div>
+<h4>4 Modules Pédagogiques</h4>
+<p>Lexique, Pragmatique, Compréhension et Production — un parcours structuré et progressif.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-3"><i class="fas fa-gamepad"></i></div>
+<h4>Exercices Interactifs</h4>
+<p>QCM, textes à trous, production écrite et orale pour un apprentissage dynamique et engageant.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-4"><i class="fas fa-check-double"></i></div>
+<h4>Correction Automatique</h4>
+<p>Évaluation instantanée de vos réponses avec des scores détaillés et explications claires.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-5"><i class="fas fa-robot"></i></div>
+<h4>Feedback Pseudo-IA</h4>
+<p>Un système intelligent qui analyse vos erreurs et propose des recommandations adaptées au métier de téléconseiller.</p>
+</div>
+<div class="feature-card fade-up">
+<div class="feature-icon fi-6"><i class="fas fa-chart-line"></i></div>
+<h4>Analyse Pédagogique</h4>
+<p>Suivi de progression simulé avec des rapports détaillés sur vos performances par compétence.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULES -->
+<section class="modules" id="modules">
+<h2 class="modules-title fade-up">4 Modules Pédagogiques</h2>
+<div class="modules-grid">
+<div class="module-card fade-up" onclick="openModule('lexique')"><div class="module-num">1</div><h4>Lexique</h4><p>Vocabulaire spécialisé et terminologie professionnelle</p></div>
+<div class="module-card fade-up" onclick="openModule('pragmatique')"><div class="module-num">2</div><h4>Pragmatique</h4><p>Communication contextuelle et actes de langage</p></div>
+<div class="module-card fade-up" onclick="openModule('comprehension')"><div class="module-num">3</div><h4>Compréhension</h4><p>Compréhension orale et écrite de documents professionnels</p></div>
+<div class="module-card fade-up" onclick="openModule('production')"><div class="module-num">4</div><h4>Production</h4><p>Rédaction et expression orale en contexte professionnel</p></div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+<h2 class="fade-up">Prêt à devenir téléconseiller bilingue ?</h2>
+<p class="fade-up">Rejoignez la plateforme FOS-IA et accédez aux 4 modules, exercices interactifs et outils d'analyse pédagogique dès aujourd'hui.</p>
+<a href="#" class="cta-btn fade-up">S'inscrire gratuitement</a>
+</section>
+
+<!-- RELATED -->
+<section class="related" id="related">
+<h2 class="related-title fade-up">Publications similaires</h2>
+<div class="related-grid">
+<div class="related-card fade-up">
+<div class="related-img" style="background:linear-gradient(135deg,#6C5CE7,#a29bfe)"></div>
+<div class="related-body"><div class="related-date">01 Mai 2026</div><h4>Comment le FOS transforme la formation professionnelle au Maroc</h4></div>
+</div>
+<div class="related-card fade-up">
+<div class="related-img" style="background:linear-gradient(135deg,#00B894,#55efc4)"></div>
+<div class="related-body"><div class="related-date">28 Avr 2026</div><h4>L'intelligence artificielle au service de l'apprentissage des langues</h4></div>
+</div>
+<div class="related-card fade-up">
+<div class="related-img" style="background:linear-gradient(135deg,#FD79A8,#fab1a0)"></div>
+<div class="related-body"><div class="related-date">15 Avr 2026</div><h4>Les 5 compétences clés pour réussir en centre d'appel francophone</h4></div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+<div class="footer-grid">
+<div class="footer-col">
+<h5>FOS-IA</h5>
+<p>Plateforme FOS-IA de formation en ligne pour téléconseiller bilingue — exercices interactifs, correction automatique, feedback pseudo-IA et analyse pédagogique simulée.</p>
+<p style="margin-top:.8rem;font-size:.8rem;opacity:.6">Réalisé par <strong style="color:#fff">Abdelmajid EL MAJDOUB</strong><br>Sous la direction de <strong style="color:#fff">Pr. Driss ELOMARI</strong></p>
+<div class="footer-social">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h5>Informations</h5>
+<a href="#">Conditions générales</a>
+<a href="#">Politique de confidentialité</a>
+<a href="#">Politique des cookies</a>
+<a href="#">Politique d'annulation</a>
+</div>
+<div class="footer-col">
+<h5>Pages Utiles</h5>
+<a href="#">Accueil</a>
+<a href="#">Blog</a>
+<a href="#">À propos</a>
+<a href="#">Devenir Formateur</a>
+</div>
+<div class="footer-col">
+<h5>Support</h5>
+<a href="#">Contacter le support</a>
+<a href="#">Aide & FAQ</a>
+<a href="#">Ressources</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 FOS-IA · Plateforme Téléconseiller Bilingue. Tous droits réservés.</p>
+</div>
+</footer>
+</div><!-- /landingPage -->
+
+<!-- DASHBOARD PAGE -->
+<div class="page" id="dashboardPage">
+<div class="dash">
+<div class="dash-header">
+<div class="dash-avatar" id="dashAvatar">A</div>
+<div class="dash-info"><h2 id="dashName">Apprenant</h2><p>Membre depuis <span id="dashJoin">aujourd'hui</span></p><div class="dash-level" id="dashLevel">Débutant</div></div>
+</div>
+<div class="dash-stats">
+<div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-val" id="statXP">0</div><div class="stat-label">Points XP</div></div>
+<div class="stat-card"><div class="stat-icon">📊</div><div class="stat-val" id="statAvg">0%</div><div class="stat-label">Score moyen</div></div>
+<div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-val" id="statAttempts">0</div><div class="stat-label">Tentatives</div></div>
+<div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-val" id="statStreak">0</div><div class="stat-label">Jours consécutifs</div></div>
+</div>
+<div class="dash-grid">
+<div class="dash-card"><h3>📈 Progression par module</h3><div id="progBars"></div></div>
+<div class="dash-card"><h3>🏅 Badges</h3><div class="badge-grid" id="badgeGrid"></div></div>
+<div class="dash-card"><h3>📋 Historique</h3><div style="overflow-x:auto"><table class="hist-table"><thead><tr><th>Date</th><th>Module</th><th>Score</th></tr></thead><tbody id="histBody"></tbody></table></div></div>
+<div class="dash-card"><h3>🤖 Recommandations IA</h3><div id="recoContent"><p style="color:var(--text2);font-size:.85rem">Complétez au moins un module pour recevoir des recommandations personnalisées.</p></div></div>
+</div>
+<div style="text-align:center;margin-top:2rem">
+<button class="exercise-btn" onclick="exportResults()" style="padding:.7rem 2rem;font-size:.9rem">📥 Exporter mes résultats</button>
+<button class="exercise-btn" id="certBtn" onclick="showCertificate()" style="padding:.7rem 2rem;font-size:.9rem;margin-left:.5rem;display:none">🎓 Mon certificat</button>
+</div>
+<div id="certArea"></div>
+</div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="login-overlay" id="loginOverlay">
+<div class="login-box">
+<h2>Bienvenue sur FOS-IA</h2>
+<p>Entrez votre nom pour commencer votre parcours de formation</p>
+<input class="login-input" id="loginName" placeholder="Votre prénom et nom" maxlength="40" autocomplete="name">
+<button class="login-btn" onclick="doLogin()">Commencer la formation →</button>
+</div>
+</div>
+
+<!-- ASSISTANT -->
+<button class="assistant-btn" onclick="toggleAssistant()" aria-label="Assistant IA" id="assistantBtn">🤖</button>
+<div class="assistant-panel" id="assistantPanel">
+<div class="assistant-head"><i class="fas fa-robot"></i> Assistant FOS-IA</div>
+<div class="assistant-body" id="assistantBody">
+<div class="assistant-msg bot">Bonjour ! Je suis votre assistant FOS-IA. Comment puis-je vous aider dans votre formation ?</div>
+</div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="adminPage">
+<div class="dash">
+<div class="dash-header"><div class="dash-avatar" style="background:linear-gradient(135deg,#e17055,#d63031)">⚙</div><div class="dash-info"><h2>Tableau de Bord Administrateur</h2><p>Gestion de la plateforme FOS-IA</p></div></div>
+<div class="admin-grid">
+<div class="admin-card"><h3>👥 Utilisateurs</h3><div id="adminUsers"><p style="color:var(--text2);font-size:.85rem">Chargement...</p></div></div>
+<div class="admin-card"><h3>📊 Performance par module</h3><div id="adminModStats"></div></div>
+<div class="admin-card"><h3>🏆 Classement</h3><div class="admin-users-list" id="adminLeaderboard"></div></div>
+<div class="admin-card"><h3>🤖 API OpenAI (préparation)</h3><p style="font-size:.82rem;color:var(--text2);margin-bottom:.8rem">Configuration pour intégration future :</p><div class="api-code" id="apiConfig">// FOS-IA API Configuration
+const FOSIA_API = {
+  endpoint: '/api/v1/analyze',
+  model: 'gpt-4',
+  systemPrompt: `Vous êtes un formateur FOS
+  spécialisé en centres d'appel.`,
+  functions: {
+    analyzeResponse: '/api/analyze',
+    generateFeedback: '/api/feedback',
+    assessLevel: '/api/level'
+  }
+};</div><button class="exercise-btn" style="margin-top:.8rem" onclick="toast('🔧 API non connectée (version démo)','warn')">Tester la connexion</button></div>
+</div>
+</div>
+</div>
+
+<!-- CHATBOT MODAL -->
+<div class="modal-overlay" id="chatbotModal">
+<div class="modal-content">
+<div class="modal-header"><h2>📞 Simulation d'appel client</h2><button class="modal-close" onclick="closeChatbot()">✕</button></div>
+<div class="modal-body">
+<div class="chat-sim">
+<div class="chat-messages" id="chatMessages"></div>
+<div class="chat-choices" id="chatChoices"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- DICTATION MODAL -->
+<div class="modal-overlay" id="dictModal">
+<div class="modal-content">
+<div class="modal-header"><h2>🎙️ Exercice de dictée</h2><button class="modal-close" onclick="closeDict()">✕</button></div>
+<div class="modal-body">
+<div class="dict-area">
+<p style="color:var(--text2);font-size:.85rem;margin-bottom:1rem" id="dictInstruction">Cliquez sur le micro puis prononcez la phrase affichée</p>
+<div class="dict-ref" id="dictRef">Chargement de la phrase...</div>
+<button class="dict-btn" id="dictBtn" onclick="toggleDictation()">🎤</button>
+<div class="dict-result" id="dictResult" style="display:none"></div>
+<div class="dict-score" id="dictScore"></div>
+<button class="exercise-btn" id="dictNext" onclick="nextDictation()" style="display:none;margin-top:1rem">Phrase suivante →</button>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- EXERCISE MODAL -->
+<div class="modal-overlay" id="exerciseModal">
+<div class="modal-content">
+<div class="modal-header">
+<h2 id="modalTitle">Module</h2>
+<button class="modal-close" onclick="closeModal()">✕</button>
+</div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+
+<script>
+/* ===== PRELOADER ===== */
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('hidden')},400)});
+
+/* ===== INIT ===== */
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+/* ===== ENHANCED NAV SCROLL ===== */
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');n.classList.toggle('scrolled',window.scrollY>50)});
+
+/* ===== MAGNETIC BUTTONS ===== */
+document.querySelectorAll('.nav-cta,.exercise-btn,.hero-btn,.cta-btn').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*.15;const y=(e.clientY-r.top-r.height/2)*.15;btn.style.transform=`translate(${x}px,${y}px)`});
+  btn.addEventListener('mouseleave',()=>{btn.style.transform=''})});
+
+/* ===== TILT ON CARDS ===== */
+document.querySelectorAll('.feature-card,.module-card,.stat-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const x=((e.clientX-r.left)/r.width-.5)*8;const y=((e.clientY-r.top)/r.height-.5)*-8;card.style.transform=`perspective(800px) rotateY(${x}deg) rotateX(${y}deg) translateY(-5px)`});
+  card.addEventListener('mouseleave',()=>{card.style.transform=''})});
+
+// EXERCISES DATA
+const exercises = {
+lexique: {
+title: "Module 1 — Lexique",
+items: [
+{q:"Quel terme désigne l'action de transférer un appel vers un autre service ?",opts:["Rediriger","Router","Basculer","Transférer"],ans:3,fb:"« Transférer » est le terme standard en centre d'appel pour envoyer un appel vers un autre agent ou service."},
+{q:"Comment appelle-t-on le document qui guide le téléconseiller pendant un appel ?",opts:["Le protocole","Le script d'appel","Le planning","Le brief"],ans:1,fb:"Le script d'appel (ou guide d'entretien) structure les échanges avec le client."},
+{q:"Que signifie l'acronyme « CRM » dans le contexte d'un centre d'appel ?",opts:["Centre de Relation Marketing","Customer Relationship Management","Contrôle des Résultats Mensuels","Client Relation Module"],ans:1,fb:"CRM = Customer Relationship Management, l'outil de gestion de la relation client."},
+{q:"Quel mot désigne le temps d'attente du client avant la prise en charge ?",opts:["La latence","Le délai de raccrochage","Le temps de décroché","La file d'attente"],ans:3,fb:"La file d'attente désigne le temps pendant lequel le client attend qu'un agent soit disponible."},
+{q:"Comment appelle-t-on un appel initié par le centre d'appel vers un client ?",opts:["Appel entrant","Appel sortant","Appel transféré","Appel en attente"],ans:1,fb:"Un appel sortant (outbound) est un appel émis par le centre vers le client, par opposition à l'appel entrant (inbound)."},
+{q:"Que désigne le terme « taux de résolution au premier contact » ?",opts:["Le nombre d'appels traités par jour","Le pourcentage de problèmes résolus dès le premier appel","Le temps moyen par appel","Le taux de satisfaction client"],ans:1,fb:"Le FCR (First Call Resolution) mesure la capacité à résoudre le problème du client dès le premier appel."},
+{q:"Quel est le synonyme professionnel de « mettre en attente » ?",opts:["Suspendre la ligne","Mettre en garde","Couper l'appel","Basculer en silence"],ans:1,fb:"« Mettre en garde » est l'expression technique utilisée pour la mise en attente temporaire."},
+{q:"Comment appelle-t-on le résumé de l'appel rédigé après chaque interaction ?",opts:["Le rapport d'appel","Le compte rendu d'activité","Le ticket ou la fiche contact","Le procès-verbal"],ans:2,fb:"Le ticket (ou fiche contact) documente chaque interaction client dans le CRM."},
+{q:"Que signifie « DMT » en centre d'appel ?",opts:["Durée Moyenne de Traitement","Durée Maximale Tolérée","Donnée de Mesure Technique","Délai Minimum de Transfert"],ans:0,fb:"DMT = Durée Moyenne de Traitement, un indicateur clé de performance (KPI) en centre d'appel."},
+{q:"Quel terme désigne la montée en compétence d'un nouvel agent ?",opts:["L'intégration","La formation continue","La montée en charge","Le ramp-up"],ans:3,fb:"Le « ramp-up » désigne la phase de montée progressive en compétence et en productivité d'un nouvel agent."}
+]},
+pragmatique: {
+title: "Module 2 — Pragmatique",
+items: [
+{q:"Un client dit : « C'est toujours la même chose avec vous ! ». Quelle est la meilleure reformulation empathique ?",opts:["Je comprends, ce n'est pas normal.","Calmez-vous, s'il vous plaît.","Je comprends votre frustration, je vais tout faire pour résoudre cela.","Ce n'est pas ma faute."],ans:2,fb:"La reformulation empathique reconnaît l'émotion du client et propose une solution concrète."},
+{q:"Quelle formule d'accueil est la plus professionnelle ?",opts:["Allô ?","Oui, bonjour ?","Bonjour, société X, [prénom] à votre service, comment puis-je vous aider ?","C'est pour quoi ?"],ans:2,fb:"L'accueil doit identifier la société, l'agent, et ouvrir le dialogue avec courtoisie."},
+{q:"Face à une réclamation, quel acte de langage faut-il privilégier en premier ?",opts:["L'argumentation","L'excuse immédiate","L'écoute active et la reformulation","La proposition commerciale"],ans:2,fb:"L'écoute active et la reformulation montrent au client qu'il est entendu avant de chercher une solution."},
+{q:"Quelle expression permet de refuser poliment une demande impossible ?",opts:["Non, c'est impossible.","Je ne peux rien faire pour vous.","Malheureusement, cette option n'est pas disponible, mais je peux vous proposer…","C'est pas possible, désolé."],ans:2,fb:"Un refus professionnel doit être suivi d'une alternative ou d'une redirection positive."},
+{q:"Comment clôturer un appel de manière professionnelle ?",opts:["Au revoir.","Bon, on a fini alors.","Y a-t-il autre chose que je puisse faire pour vous ? Je vous souhaite une bonne journée.","Je raccroche, bonne journée."],ans:2,fb:"La clôture doit vérifier si le client a d'autres besoins et se terminer par une formule de politesse."},
+{q:"Un client hésite entre deux offres. Quelle stratégie de communication adopter ?",opts:["Choisissez vite, l'offre expire bientôt.","Comparer objectivement les avantages de chaque offre selon ses besoins.","Prenez la plus chère, elle est mieux.","Je ne sais pas, c'est à vous de voir."],ans:1,fb:"Le conseiller doit guider le choix sans pression, en mettant en avant les avantages adaptés au profil du client."},
+{q:"Que signifie « utiliser un registre soutenu » avec un client ?",opts:["Parler vite pour gagner du temps","Utiliser un vocabulaire familier","Employer un langage formel, poli et professionnel","Répéter les mêmes phrases"],ans:2,fb:"Le registre soutenu implique courtoisie, vocabulaire adapté et formulations professionnelles."},
+{q:"Comment reformuler pour vérifier la compréhension du client ?",opts:["Vous avez compris ?","C'est clair pour vous ?","Si je comprends bien, vous souhaitez… C'est bien cela ?","Répétez ce que j'ai dit."],ans:2,fb:"La reformulation avec validation (« C'est bien cela ? ») confirme la bonne compréhension mutuelle."},
+{q:"Quel est le rôle du « pitch commercial » en appel sortant ?",opts:["Présenter l'offre de manière concise et convaincante","Lire le script mot à mot","Poser le maximum de questions","Parler le plus longtemps possible"],ans:0,fb:"Le pitch doit capter l'attention rapidement et présenter les bénéfices clés de l'offre."},
+{q:"Face à un client agressif, quelle posture adopter ?",opts:["Répondre sur le même ton","Raccrocher immédiatement","Rester calme, utiliser un ton posé et reconnaître l'insatisfaction","Transférer sans prévenir"],ans:2,fb:"La maîtrise émotionnelle et l'empathie sont essentielles pour désamorcer les conflits."}
+]},
+comprehension: {
+title: "Module 3 — Compréhension",
+items: [
+{q:"Lisez : « Suite à votre demande du 12/04, nous avons procédé au remboursement de la somme de 49,90 € sur votre compte. Le délai de traitement est de 3 à 5 jours ouvrés. » — Quel est l'objet principal de ce message ?",opts:["Une facture","Une confirmation de remboursement","Une relance de paiement","Une offre commerciale"],ans:1,fb:"Le message confirme qu'un remboursement a été effectué et précise le délai."},
+{q:"Lisez : « Veuillez noter que votre forfait sera automatiquement renouvelé le 1er du mois suivant, sauf résiliation de votre part avant cette date. » — Que doit faire le client s'il ne souhaite pas le renouvellement ?",opts:["Appeler après le 1er du mois","Ne rien faire","Résilier avant le 1er du mois suivant","Envoyer un courrier recommandé"],ans:2,fb:"Le client doit agir (résilier) avant la date de renouvellement automatique."},
+{q:"Un client dit : « Je voudrais savoir pourquoi ma facture est plus élevée que d'habitude, j'ai rien changé de mon côté. » — Quelle est la demande implicite ?",opts:["Il veut changer d'offre","Il demande une explication et potentiellement une correction","Il veut résilier","Il demande un geste commercial"],ans:1,fb:"Le client demande une justification de l'augmentation et espère un ajustement si l'erreur est avérée."},
+{q:"Lisez cet e-mail : « Madame, Monsieur, je me permets de vous contacter concernant ma commande #4521 passée il y a 10 jours. Je n'ai toujours rien reçu. Merci de me tenir informé. » — Quel est le ton du client ?",opts:["Agressif","Poli mais insistant","Indifférent","Humoristique"],ans:1,fb:"Le client reste courtois (« je me permets », « Merci ») mais signale un retard avec fermeté."},
+{q:"« Le service sera interrompu le 15/05 de 2h à 6h pour maintenance. » — Quand le service sera-t-il rétabli ?",opts:["Le 15/05 à 2h","Le 16/05 à 6h","Le 15/05 à 6h","Le 15/05 à midi"],ans:2,fb:"L'interruption va de 2h à 6h le 15/05, le service reprend donc à 6h le même jour."},
+{q:"Un client dit : « La dernière fois qu'on m'a dit ça, ça n'a servi à rien. » — Que sous-entend le client ?",opts:["Il est satisfait","Il doute de l'efficacité de votre réponse","Il veut raccrocher","Il fait un compliment"],ans:1,fb:"Le client exprime un doute basé sur une mauvaise expérience passée. Il faut rassurer avec des actions concrètes."},
+{q:"Lisez : « Pour toute réclamation, merci d'adresser votre demande par e-mail à support@x.com en précisant votre numéro client et la référence de commande. » — Quelles informations sont requises ?",opts:["Nom et prénom seulement","Numéro client et référence de commande","Adresse postale","Numéro de téléphone"],ans:1,fb:"Le message demande explicitement le numéro client et la référence de commande."},
+{q:"Un superviseur écrit : « Merci de prioriser les appels en attente depuis plus de 3 minutes. » — Que doit faire l'agent ?",opts:["Raccrocher les appels courts","Traiter en priorité les clients qui attendent depuis plus de 3 min","Mettre tous les appels en attente","Transférer les appels longs"],ans:1,fb:"La consigne demande de donner la priorité aux appels dont l'attente dépasse 3 minutes."},
+{q:"Lisez : « Offre réservée aux nouveaux clients. Engagement 12 mois. Frais de résiliation : 50 €. » — Un client existant peut-il bénéficier de cette offre ?",opts:["Oui, sans condition","Oui, sous réserve de renouvellement","Non, elle est réservée aux nouveaux clients","Oui, avec un supplément"],ans:2,fb:"L'offre est explicitement réservée aux « nouveaux clients »."},
+{q:"Un client envoie : « Pourriez-vous m'envoyer une copie de mon contrat ? J'en ai besoin pour mes démarches administratives. » — Quelle action l'agent doit-il entreprendre ?",opts:["Demander pourquoi il en a besoin","Envoyer une copie du contrat au client","Lui dire de se déplacer en agence","Transférer à un superviseur"],ans:1,fb:"La demande est claire et légitime : envoyer une copie du contrat au client."}
+]},
+production: {
+title: "Module 4 — Production",
+items: [
+{q:"Quelle est la formule d'ouverture la plus adaptée pour un e-mail professionnel à un client ?",opts:["Salut,","Hey,","Madame, Monsieur,","Bonjour cher(e) ami(e),"],ans:2,fb:"« Madame, Monsieur, » est la formule standard pour un e-mail professionnel quand on ne connaît pas le genre du destinataire."},
+{q:"Complétez : « Suite à notre conversation téléphonique, je vous confirme que votre demande de ___ a bien été prise en compte. »",opts:["truc","résiliation","machin","chose"],ans:1,fb:"« Résiliation » est le terme professionnel approprié dans ce contexte administratif."},
+{q:"Quel élément est indispensable dans un e-mail de suivi après un appel ?",opts:["Des emojis","Un récapitulatif des actions convenues","Des phrases longues et complexes","Le numéro personnel de l'agent"],ans:1,fb:"Le récapitulatif des actions convenues assure la traçabilité et la clarté du suivi."},
+{q:"Comment formuler une excuse professionnelle dans un e-mail ?",opts:["Désolé hein.","Nous vous prions de bien vouloir nous excuser pour ce désagrément.","Pardon mais c'est pas notre faute.","Oups, erreur de notre part."],ans:1,fb:"La formule soutenue (« Nous vous prions de bien vouloir nous excuser ») est le standard en communication professionnelle."},
+{q:"Quelle formule de clôture est la plus professionnelle ?",opts:["Biz","A+","Cordialement,","Tchaoo"],ans:2,fb:"« Cordialement, » est la formule de clôture standard en correspondance professionnelle."},
+{q:"Dans un e-mail de relance, quel ton adopter ?",opts:["Menaçant","Indifférent","Courtois mais ferme","Familier"],ans:2,fb:"La relance doit rester professionnelle : polie mais claire sur l'urgence ou l'attente."},
+{q:"Quel est l'ordre logique d'un e-mail de réponse à une réclamation ?",opts:["Solution → Excuse → Salutation","Salutation → Accusé réception → Excuse → Solution → Clôture","Excuse → Clôture","Solution → Salutation → Excuse"],ans:1,fb:"L'ordre professionnel suit : salutation, accusé réception, excuses, proposition de solution, formule de clôture."},
+{q:"Complétez : « Je me permets de revenir vers vous ___ de notre échange du 3 mai. »",opts:["par rapport","suite","au sujet","à la suite"],ans:3,fb:"« À la suite de » est la préposition correcte et soutenue dans ce contexte."},
+{q:"Quel type de phrase faut-il éviter dans un e-mail professionnel ?",opts:["Les phrases à la voix active","Les phrases claires et courtes","Les phrases contenant du jargon familier ou des abréviations SMS","Les phrases avec un sujet et un verbe"],ans:2,fb:"Le jargon familier et les abréviations SMS (« slt », « pk », « mdr ») sont proscrits en communication professionnelle."},
+{q:"Comment introduire une mauvaise nouvelle dans un e-mail au client ?",opts:["Malheureusement, nous ne sommes pas en mesure de donner suite à votre demande.","Non.","Pas possible.","On peut rien faire, désolé."],ans:0,fb:"L'adverbe « Malheureusement » adoucit l'annonce et la formulation reste respectueuse et professionnelle."}
+]}
+};
+
+/* ===== STATE ===== */
+const MODULES=['lexique','pragmatique','comprehension','production'];
+const BADGES=[{id:'first',icon:'🏅',name:'Premier pas',cond:s=>s.history.length>=1},{id:'perfect',icon:'🎯',name:'Score parfait',cond:s=>s.history.some(h=>h.score===h.total)},{id:'streak3',icon:'🔥',name:'3 jours',cond:s=>s.streak.count>=3},{id:'all',icon:'🏆',name:'Champion',cond:s=>MODULES.every(m=>s.modules[m].bestScore>=5)},{id:'fast',icon:'⚡',name:'Rapide',cond:s=>s.history.some(h=>h.time&&h.time<120)}];
+const LEVELS=[{name:'Débutant',min:0},{name:'Intermédiaire',min:200},{name:'Avancé',min:500},{name:'Expert',min:1000},{name:'Maître',min:2000}];
+
+function defaultState(){return{user:{name:'',joinDate:'',lastActive:''},modules:{lexique:{bestScore:0,attempts:0,lastDate:'',unlocked:true},pragmatique:{bestScore:0,attempts:0,lastDate:'',unlocked:false},comprehension:{bestScore:0,attempts:0,lastDate:'',unlocked:false},production:{bestScore:0,attempts:0,lastDate:'',unlocked:false}},xp:0,badges:[],history:[],streak:{count:0,lastDate:''},theme:'light'}}
+function loadState(){try{return JSON.parse(localStorage.getItem('fosIA'))||defaultState()}catch(e){return defaultState()}}
+function saveState(s){localStorage.setItem('fosIA',JSON.stringify(s))}
+let state=loadState();
+
+/* ===== THEME ===== */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙'}
+function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';applyTheme(state.theme);saveState(state)}
+applyTheme(state.theme);
+
+/* ===== TOAST ===== */
+function toast(msg,type='info'){const c=document.getElementById('toastContainer');const t=document.createElement('div');t.className='toast '+type;t.innerHTML=msg;c.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(100px)';setTimeout(()=>t.remove(),400)},3500)}
+
+/* ===== AUTH ===== */
+function showLogin(){document.getElementById('loginOverlay').classList.add('active')}
+function doLogin(){const n=document.getElementById('loginName').value.trim();if(!n)return;state.user.name=n;if(!state.user.joinDate)state.user.joinDate=new Date().toLocaleDateString('fr-FR');state.user.lastActive=new Date().toLocaleDateString('fr-FR');saveState(state);document.getElementById('loginOverlay').classList.remove('active');updateLoginBtn();toast('👋 Bienvenue '+n+' !','success');updateStreak();showPage('dashboard')}
+function updateLoginBtn(){const b=document.getElementById('loginNavBtn');if(state.user.name){b.textContent=state.user.name;b.onclick=()=>{showPage('dashboard');return false}}else{b.textContent='Connexion';b.onclick=()=>{showLogin();return false}}}
+if(state.user.name)updateLoginBtn();
+
+/* ===== STREAK ===== */
+function updateStreak(){const today=new Date().toLocaleDateString('fr-FR');if(state.streak.lastDate===today)return;const y=new Date();y.setDate(y.getDate()-1);if(state.streak.lastDate===y.toLocaleDateString('fr-FR')){state.streak.count++;toast('🔥 Streak : '+state.streak.count+' jours !','success')}else if(state.streak.lastDate!==today){state.streak.count=1}state.streak.lastDate=today;saveState(state)}
+
+/* ===== PAGES ===== */
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));const el=document.getElementById(p+'Page');if(el){el.classList.add('active');if(p==='dashboard')renderDashboard()}window.scrollTo(0,0)}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').style.boxShadow=window.scrollY>50?'0 2px 20px rgba(0,0,0,0.08)':'none'});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const h=a.getAttribute('href');if(h==='#')return;const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:'smooth'});document.getElementById('navLinks').classList.remove('active')})});
+
+/* ===== MODULE UNLOCK ===== */
+function updateModuleLocks(){const cards=document.querySelectorAll('.module-card');cards.forEach((c,i)=>{const key=MODULES[i];if(!state.modules[key].unlocked){c.classList.add('locked');c.onclick=null}else{c.classList.remove('locked');c.onclick=()=>openModule(key)}})}
+function checkUnlocks(){for(let i=1;i<MODULES.length;i++){const prev=MODULES[i-1];if(state.modules[prev].bestScore>=5&&!state.modules[MODULES[i]].unlocked){state.modules[MODULES[i]].unlocked=true;toast('🔓 Module '+exercises[MODULES[i]].title.split('—')[1]+' débloqué !','success')}}saveState(state);updateModuleLocks()}
+updateModuleLocks();
+
+/* ===== LEVEL ===== */
+function getLevel(xp){let l=LEVELS[0];for(const lv of LEVELS)if(xp>=lv.min)l=lv;return l}
+
+/* ===== BADGES ===== */
+function checkBadges(){BADGES.forEach(b=>{if(!state.badges.includes(b.id)&&b.cond(state)){state.badges.push(b.id);toast('🏅 Badge débloqué : '+b.name,'success')}});saveState(state)}
+
+/* ===== TIMER ===== */
+let timerInterval=null,timerStart=0;
+function startTimer(moduleKey){timerStart=Date.now();const bar=document.getElementById('timerBar');if(!bar)return;timerInterval=setInterval(()=>{const elapsed=Math.floor((Date.now()-timerStart)/1000);const mins=Math.floor(elapsed/60);const secs=elapsed%60;bar.querySelector('.timer-text').textContent=`${mins}:${secs.toString().padStart(2,'0')}`;const pct=Math.min(elapsed/300*100,100);bar.querySelector('.timer-inner').style.width=pct+'%';if(elapsed>240)bar.classList.add('urgent');else bar.classList.remove('urgent')},1000)}
+function stopTimer(){if(timerInterval)clearInterval(timerInterval);return Math.floor((Date.now()-timerStart)/1000)}
+
+/* ===== MODAL ===== */
+function openModule(moduleKey){
+  if(!state.modules[moduleKey].unlocked){toast('🔒 Complétez le module précédent','warn');return}
+  const mod=exercises[moduleKey];if(!mod)return;
+  document.getElementById('modalTitle').textContent=mod.title;
+  const body=document.getElementById('modalBody');
+  let html='<div class="timer-bar" id="timerBar"><i class="fas fa-clock"></i> <span class="timer-text">0:00</span><div class="timer-fill"><div class="timer-inner" style="width:0"></div></div></div>';
+  mod.items.forEach((ex,i)=>{
+    html+=`<div class="exercise-card" id="ex-${moduleKey}-${i}"><div class="exercise-num">Exercice ${i+1}/10</div><div class="exercise-q">${ex.q}</div><div class="exercise-options">`;
+    ex.opts.forEach((opt,j)=>{html+=`<div class="exercise-opt" data-module="${moduleKey}" data-ex="${i}" data-opt="${j}" onclick="selectOption(this)">${opt}</div>`});
+    html+=`</div><div class="exercise-feedback" id="fb-${moduleKey}-${i}"></div></div>`});
+  html+=`<div class="modal-score" id="score-${moduleKey}"><h3 id="scoreVal-${moduleKey}"></h3><p id="scoreTxt-${moduleKey}"></p><button class="score-btn" onclick="closeModal()">Fermer</button></div>`;
+  html+=`<button class="exercise-btn" id="submitBtn-${moduleKey}" onclick="submitModule('${moduleKey}')" style="width:100%;padding:.9rem;font-size:1rem;margin-top:.5rem">✓ Valider toutes les réponses</button>`;
+  body.innerHTML=html;
+  document.getElementById('exerciseModal').classList.add('active');
+  document.body.style.overflow='hidden';
+  startTimer(moduleKey)}
+
+function closeModal(){document.getElementById('exerciseModal').classList.remove('active');document.body.style.overflow='';stopTimer()}
+document.getElementById('exerciseModal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+function selectOption(el){const m=el.dataset.module,ex=el.dataset.ex;const card=document.getElementById(`ex-${m}-${ex}`);if(card.classList.contains('correct')||card.classList.contains('wrong'))return;card.querySelectorAll('.exercise-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected')}
+
+function submitModule(moduleKey){
+  const mod=exercises[moduleKey];let score=0;const elapsed=stopTimer();
+  mod.items.forEach((ex,i)=>{const card=document.getElementById(`ex-${moduleKey}-${i}`);const opts=card.querySelectorAll('.exercise-opt');const fb=document.getElementById(`fb-${moduleKey}-${i}`);const sel=card.querySelector('.exercise-opt.selected');opts.forEach(o=>o.classList.add('disabled'));
+    if(sel){const c=parseInt(sel.dataset.opt);if(c===ex.ans){score++;card.classList.add('correct');sel.classList.add('opt-correct');fb.textContent='✓ Correct ! '+ex.fb;fb.className='exercise-feedback show fb-correct'}else{card.classList.add('wrong');sel.classList.add('opt-wrong');opts[ex.ans].classList.add('opt-correct');fb.textContent='✗ Incorrect. '+ex.fb;fb.className='exercise-feedback show fb-wrong'}}else{card.classList.add('wrong');opts[ex.ans].classList.add('opt-correct');fb.textContent='⚠ Non répondu. '+ex.fb;fb.className='exercise-feedback show fb-wrong'}});
+  const pct=Math.round(score/mod.items.length*100);
+  // XP
+  let xpGain=score*10;if(pct>=80)xpGain+=50;state.xp+=xpGain;
+  // Save
+  const m=state.modules[moduleKey];m.attempts++;if(score>m.bestScore)m.bestScore=score;m.lastDate=new Date().toLocaleDateString('fr-FR');
+  state.history.unshift({date:new Date().toLocaleDateString('fr-FR'),module:mod.title.split('—')[1]?.trim()||moduleKey,score,total:mod.items.length,time:elapsed});
+  if(state.history.length>50)state.history.pop();
+  updateStreak();checkUnlocks();checkBadges();saveState(state);
+  // UI
+  const sd=document.getElementById(`score-${moduleKey}`);
+  document.getElementById(`scoreVal-${moduleKey}`).textContent=`${score}/${mod.items.length} — ${pct}%`;
+  let msg=pct>=80?'🎉 Excellent ! +'+xpGain+' XP':pct>=50?'👍 Bien ! +'+xpGain+' XP':'📚 Courage ! +'+xpGain+' XP';
+  document.getElementById(`scoreTxt-${moduleKey}`).textContent=msg;
+  sd.style.display='block';document.getElementById(`submitBtn-${moduleKey}`).style.display='none';
+  sd.scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ===== DASHBOARD ===== */
+function renderDashboard(){
+  if(!state.user.name){showLogin();return}
+  document.getElementById('dashAvatar').textContent=state.user.name.charAt(0).toUpperCase();
+  document.getElementById('dashName').textContent=state.user.name;
+  document.getElementById('dashJoin').textContent=state.user.joinDate;
+  const lv=getLevel(state.xp);document.getElementById('dashLevel').textContent=lv.name+' ('+state.xp+' XP)';
+  document.getElementById('statXP').textContent=state.xp;
+  const scores=MODULES.map(m=>state.modules[m].bestScore);const avg=scores.reduce((a,b)=>a+b,0);
+  document.getElementById('statAvg').textContent=Math.round(avg/MODULES.length*10)+'%';
+  document.getElementById('statAttempts').textContent=state.history.length;
+  document.getElementById('statStreak').textContent=state.streak.count;
+  // Progress bars
+  let pb='';MODULES.forEach((m,i)=>{const s=state.modules[m];const pct=s.bestScore*10;const lock=s.unlocked?'':'🔒 ';pb+=`<div class="prog-mod"><div class="prog-label"><span>${lock}${exercises[m].title.split('—')[1]?.trim()||m}</span><span>${pct}%</span></div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div></div>`});
+  document.getElementById('progBars').innerHTML=pb;
+  // Badges
+  let bg='';BADGES.forEach(b=>{const e=state.badges.includes(b.id)?'earned':'';bg+=`<div class="badge ${e}" title="${b.name}">${b.icon}<span class="badge-tip">${b.name}</span></div>`});
+  document.getElementById('badgeGrid').innerHTML=bg;
+  // History
+  let ht='';state.history.slice(0,10).forEach(h=>{const cls=h.score>=8?'score-high':h.score>=5?'score-mid':'score-low';ht+=`<tr><td>${h.date}</td><td>${h.module}</td><td><span class="score-pill ${cls}">${h.score}/${h.total}</span></td></tr>`});
+  document.getElementById('histBody').innerHTML=ht||'<tr><td colspan="3" style="text-align:center;color:var(--text2)">Aucune tentative</td></tr>';
+  // IA Recommendations
+  generateRecommendations();
+  // Certificate button
+  const allGood=MODULES.every(m=>state.modules[m].bestScore>=7);
+  document.getElementById('certBtn').style.display=allGood?'inline-block':'none'}
+
+function generateRecommendations(){
+  const rc=document.getElementById('recoContent');
+  if(state.history.length===0){rc.innerHTML='<p style="color:var(--text2);font-size:.85rem">Complétez un module pour recevoir des recommandations.</p>';return}
+  let html='<div style="font-size:.85rem;color:var(--text)">';
+  const weakest=MODULES.reduce((w,m)=>state.modules[m].bestScore<state.modules[w].bestScore?m:w,MODULES[0]);
+  const ws=state.modules[weakest].bestScore;
+  if(ws<5)html+=`<p>⚠️ <strong>${exercises[weakest].title.split('—')[1]?.trim()}</strong> nécessite plus de pratique (${ws*10}%). Concentrez-vous sur ce module.</p>`;
+  else if(ws<8)html+=`<p>📈 <strong>${exercises[weakest].title.split('—')[1]?.trim()}</strong> peut être amélioré (${ws*10}%). Révisez les questions manquées.</p>`;
+  else html+='<p>🎉 Excellent niveau global ! Continuez à maintenir vos scores élevés.</p>';
+  const lv=getLevel(state.xp);const next=LEVELS.find(l=>l.min>state.xp);
+  if(next)html+=`<p>🎯 Prochain niveau "${next.name}" dans ${next.min-state.xp} XP.</p>`;
+  html+='</div>';rc.innerHTML=html}
+
+/* ===== EXPORT ===== */
+function exportResults(){const data={user:state.user,modules:state.modules,xp:state.xp,badges:state.badges,history:state.history,streak:state.streak};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fos-ia-resultats.json';a.click();toast('📥 Résultats exportés !','success')}
+
+/* ===== CERTIFICATE ===== */
+function showCertificate(){
+  const area=document.getElementById('certArea');
+  area.innerHTML=`<div class="cert-wrap"><h2>Certificat de Réussite</h2><p>FOS-IA — Formation Téléconseiller Bilingue</p><div class="cert-name">${state.user.name}</div><p>A complété avec succès les 4 modules pédagogiques<br>de la plateforme FOS-IA</p><p style="margin-top:1rem;font-size:.8rem">Score moyen : ${Math.round(MODULES.reduce((a,m)=>a+state.modules[m].bestScore,0)/MODULES.length*10)}%</p><p style="margin-top:1rem;font-size:.75rem;opacity:.6">Délivré le ${new Date().toLocaleDateString('fr-FR')}</p><button class="exercise-btn" onclick="window.print()" style="margin-top:1rem;position:relative;z-index:1">🖨️ Imprimer</button></div>`;
+  area.scrollIntoView({behavior:'smooth'})}
+
+/* ===== ASSISTANT ===== */
+function toggleAssistant(){document.getElementById('assistantPanel').classList.toggle('active')}
+document.getElementById('assistantBtn').addEventListener('click',()=>{
+  const body=document.getElementById('assistantBody');
+  if(body.children.length<=1&&state.user.name){
+    setTimeout(()=>{addBotMsg('Bonjour '+state.user.name+' ! Votre niveau actuel est "'+getLevel(state.xp).name+'". Voulez-vous que je vous guide ?')},800)}});
+function addBotMsg(msg){const body=document.getElementById('assistantBody');const d=document.createElement('div');d.className='assistant-msg bot';d.textContent=msg;body.appendChild(d);body.scrollTop=body.scrollHeight}
+
+/* ===== DRAG & DROP EXERCISES ===== */
+const dndExercises=[
+  {q:"Remettez dans l'ordre les étapes d'un accueil téléphonique :",items:["Salutation","Identification société","Nom de l'agent","Proposition d'aide"],correct:["Salutation","Identification société","Nom de l'agent","Proposition d'aide"]},
+  {q:"Ordre de traitement d'une réclamation :",items:["Proposition solution","Écoute active","Reformulation","Clôture","Excuses"],correct:["Écoute active","Reformulation","Excuses","Proposition solution","Clôture"]},
+  {q:"Étapes de la rédaction d'un e-mail professionnel :",items:["Formule de clôture","Objet","Corps du message","Salutation","Signature"],correct:["Objet","Salutation","Corps du message","Formule de clôture","Signature"]}
+];
+let currentDnd=0;
+
+function openDragDrop(){
+  currentDnd=0;renderDndExercise();
+  document.getElementById('exerciseModal').classList.add('active');document.body.style.overflow='hidden'}
+
+function renderDndExercise(){
+  const ex=dndExercises[currentDnd];if(!ex)return;
+  document.getElementById('modalTitle').textContent='🔀 Glisser-Déposer';
+  const body=document.getElementById('modalBody');
+  const shuffled=[...ex.items].sort(()=>Math.random()-.5);
+  let html=`<div class="exercise-card"><div class="exercise-q">${ex.q}</div>`;
+  html+=`<div class="dnd-label">Éléments à ordonner :</div><div class="dnd-source" id="dndSource">`;
+  shuffled.forEach((item,i)=>{html+=`<div class="dnd-item" draggable="true" data-val="${item}" id="dnd-${i}">${item}</div>`});
+  html+=`</div><div class="dnd-label">Déposez ici dans le bon ordre :</div><div class="dnd-zone" id="dndTarget"></div>`;
+  html+=`<div class="exercise-feedback" id="dndFb"></div></div>`;
+  html+=`<button class="exercise-btn" onclick="checkDnd()" style="width:100%;padding:.8rem;font-size:.95rem">✓ Vérifier l'ordre</button>`;
+  body.innerHTML=html;
+  // Drag events
+  document.querySelectorAll('.dnd-item').forEach(el=>{
+    el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',el.id);el.style.opacity='.5'});
+    el.addEventListener('dragend',()=>{el.style.opacity='1'})});
+  const target=document.getElementById('dndTarget');
+  target.addEventListener('dragover',e=>{e.preventDefault();target.classList.add('over')});
+  target.addEventListener('dragleave',()=>target.classList.remove('over'));
+  target.addEventListener('drop',e=>{e.preventDefault();target.classList.remove('over');const id=e.dataTransfer.getData('text/plain');const el=document.getElementById(id);if(el&&!target.contains(el)){target.appendChild(el);el.classList.add('placed')}});
+  // Also allow drag back to source
+  const source=document.getElementById('dndSource');
+  source.addEventListener('dragover',e=>e.preventDefault());
+  source.addEventListener('drop',e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');const el=document.getElementById(id);if(el){source.appendChild(el);el.classList.remove('placed')}})}
+
+function checkDnd(){
+  const ex=dndExercises[currentDnd];
+  const placed=[...document.getElementById('dndTarget').children].map(e=>e.dataset.val);
+  const fb=document.getElementById('dndFb');
+  if(placed.length!==ex.correct.length){fb.textContent='⚠ Placez tous les éléments';fb.className='exercise-feedback show fb-wrong';return}
+  const ok=placed.every((v,i)=>v===ex.correct[i]);
+  if(ok){fb.textContent='✓ Correct ! Ordre parfait.';fb.className='exercise-feedback show fb-correct';state.xp+=20;saveState(state);toast('✅ +20 XP','success')}
+  else{fb.innerHTML='✗ Ordre incorrect.<br>Ordre correct : '+ex.correct.join(' → ');fb.className='exercise-feedback show fb-wrong'}
+  currentDnd++;
+  if(currentDnd<dndExercises.length){setTimeout(renderDndExercise,2000)}}
+
+/* ===== DICTATION (Web Speech API) ===== */
+const dictPhrases=["Bonjour, comment puis-je vous aider ?","Je comprends votre frustration et je vais tout faire pour résoudre ce problème.","Votre demande a bien été prise en compte.","Puis-je vous mettre en attente quelques instants ?","Je vous confirme que le remboursement sera effectué sous trois jours ouvrés."];
+let dictIdx=0,recognition=null,isRecording=false;
+
+function openDictation(){
+  dictIdx=0;
+  document.getElementById('dictModal').classList.add('active');document.body.style.overflow='hidden';
+  document.getElementById('dictRef').textContent='« '+dictPhrases[0]+' »';
+  document.getElementById('dictResult').style.display='none';
+  document.getElementById('dictNext').style.display='none';
+  document.getElementById('dictScore').textContent=''}
+function closeDict(){document.getElementById('dictModal').classList.remove('active');document.body.style.overflow='';if(recognition)recognition.stop()}
+
+function toggleDictation(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('⚠ Votre navigateur ne supporte pas la reconnaissance vocale','warn');return}
+  if(isRecording){recognition.stop();return}
+  recognition=new SR();recognition.lang='fr-FR';recognition.continuous=false;recognition.interimResults=false;
+  recognition.onstart=()=>{isRecording=true;document.getElementById('dictBtn').classList.add('recording');document.getElementById('dictBtn').textContent='⏹️'};
+  recognition.onend=()=>{isRecording=false;document.getElementById('dictBtn').classList.remove('recording');document.getElementById('dictBtn').textContent='🎤'};
+  recognition.onresult=e=>{
+    const t=e.results[0][0].transcript.trim();
+    document.getElementById('dictResult').style.display='block';
+    document.getElementById('dictResult').textContent='Vous avez dit : « '+t+' »';
+    const ref=dictPhrases[dictIdx].toLowerCase().replace(/[.,!?]/g,'');
+    const said=t.toLowerCase().replace(/[.,!?]/g,'');
+    const words=ref.split(' '),saidW=said.split(' ');
+    let match=0;words.forEach(w=>{if(saidW.includes(w))match++});
+    const pct=Math.round(match/words.length*100);
+    const cls=pct>=80?'color:var(--secondary)':pct>=50?'color:#f39c12':'color:#e17055';
+    document.getElementById('dictScore').innerHTML=`<span style="${cls}">Précision : ${pct}%</span>`;
+    if(pct>=80){state.xp+=15;saveState(state);toast('🎙️ +15 XP','success')}
+    document.getElementById('dictNext').style.display='inline-block'};
+  recognition.onerror=e=>{isRecording=false;document.getElementById('dictBtn').classList.remove('recording');document.getElementById('dictBtn').textContent='🎤';toast('Erreur micro : '+e.error,'warn')};
+  recognition.start()}
+
+function nextDictation(){
+  dictIdx++;if(dictIdx>=dictPhrases.length){dictIdx=0;toast('🎙️ Dictée terminée !','success');closeDict();return}
+  document.getElementById('dictRef').textContent='« '+dictPhrases[dictIdx]+' »';
+  document.getElementById('dictResult').style.display='none';document.getElementById('dictNext').style.display='none';document.getElementById('dictScore').textContent=''}
+
+/* ===== CHATBOT CLIENT SIMULATION ===== */
+const chatScenarios=[{
+  title:"Client mécontent — retard de livraison",
+  steps:[
+    {from:"client",text:"Allô ? Ça fait 2 semaines que j'attends ma commande ! C'est inadmissible !"},
+    {from:"system",text:"Comment répondez-vous ?",choices:[
+      {text:"Calmez-vous monsieur, ce n'est pas de ma faute.",correct:false,fb:"Évitez de rejeter la faute ou de minimiser."},
+      {text:"Je comprends votre frustration. Permettez-moi de vérifier votre commande immédiatement.",correct:true,fb:"Excellente réponse empathique !"},
+      {text:"C'est normal, il y a des retards en ce moment.",correct:false,fb:"Jamais normaliser un problème client."}]},
+    {from:"client",text:"Oui, mon numéro c'est le 4521. J'ai payé pour une livraison express en plus !"},
+    {from:"system",text:"Quelle est la prochaine étape ?",choices:[
+      {text:"Je vois votre commande. Le colis a été expédié mais semble bloqué. Je lance une réclamation prioritaire et vous serez livré sous 48h.",correct:true,fb:"Parfait : information + action concrète + délai."},
+      {text:"Je ne vois rien. Rappelez demain.",correct:false,fb:"Ne jamais renvoyer le client sans solution."},
+      {text:"Le numéro ne fonctionne pas, vous êtes sûr ?",correct:false,fb:"Ne pas mettre en doute le client."}]},
+    {from:"client",text:"D'accord, mais je veux un geste commercial pour le retard."},
+    {from:"system",text:"Comment gérez-vous cette demande ?",choices:[
+      {text:"Non, ce n'est pas possible.",correct:false,fb:"Un refus sec est inacceptable."},
+      {text:"Je vais soumettre votre demande au service concerné et vous recontacter sous 24h avec une proposition.",correct:true,fb:"Professionnelle : on ne promet pas ce qu'on ne peut pas, mais on s'engage à agir."},
+      {text:"On ne fait pas ça ici.",correct:false,fb:"Toujours proposer une alternative."}]},
+    {from:"client",text:"Très bien, j'attends votre retour. Merci."},
+    {from:"system",text:"Comment clôturez-vous l'appel ?",choices:[
+      {text:"Au revoir.",correct:false,fb:"Trop sec, pas professionnel."},
+      {text:"Je vous remercie pour votre patience. Je reviens vers vous demain au plus tard. Bonne journée !",correct:true,fb:"Clôture parfaite : remerciement + engagement + courtoisie."},
+      {text:"Bon, voilà, c'est réglé.",correct:false,fb:"Manque de professionnalisme."}]}
+  ]
+}];
+let chatStep=0,chatScore=0,chatTotal=0;
+
+function openChatbot(){
+  chatStep=0;chatScore=0;chatTotal=0;
+  document.getElementById('chatMessages').innerHTML='';document.getElementById('chatChoices').innerHTML='';
+  document.getElementById('chatbotModal').classList.add('active');document.body.style.overflow='hidden';
+  addChatMsg('system','Scénario : '+chatScenarios[0].title);
+  setTimeout(()=>advanceChat(),600)}
+function closeChatbot(){document.getElementById('chatbotModal').classList.remove('active');document.body.style.overflow=''}
+
+function advanceChat(){
+  const sc=chatScenarios[0];if(chatStep>=sc.steps.length){
+    addChatMsg('system',`Simulation terminée ! Score : ${chatScore}/${chatTotal}`);
+    state.xp+=chatScore*15;saveState(state);toast(`📞 +${chatScore*15} XP`,'success');return}
+  const step=sc.steps[chatStep];
+  if(step.from==='client'){addChatMsg('client',step.text);chatStep++;setTimeout(()=>advanceChat(),800)}
+  else if(step.from==='system'){
+    if(step.choices){chatTotal++;showChatChoices(step.choices)}
+    else{addChatMsg('system',step.text);chatStep++;setTimeout(()=>advanceChat(),600)}}}
+
+function addChatMsg(type,text){const m=document.createElement('div');m.className='chat-msg '+type;m.textContent=text;document.getElementById('chatMessages').appendChild(m);m.parentElement.scrollTop=m.parentElement.scrollHeight}
+
+function showChatChoices(choices){
+  const c=document.getElementById('chatChoices');c.innerHTML='';
+  choices.forEach((ch,i)=>{
+    const btn=document.createElement('div');btn.className='chat-choice';btn.textContent=ch.text;
+    btn.onclick=()=>{
+      c.querySelectorAll('.chat-choice').forEach(b=>b.style.pointerEvents='none');
+      if(ch.correct){btn.classList.add('correct-choice');chatScore++;addChatMsg('agent',ch.text);addChatMsg('system','✓ '+ch.fb)}
+      else{btn.classList.add('wrong-choice');const good=choices.find(x=>x.correct);addChatMsg('agent',ch.text);addChatMsg('system','✗ '+ch.fb+' Meilleure réponse : "'+good.text+'"')}
+      chatStep++;setTimeout(()=>{c.innerHTML='';advanceChat()},1500)};
+    c.appendChild(btn)})}
+
+/* ===== ADMIN DASHBOARD ===== */
+const fakeUsers=[{name:'Abdelmajid',xp:450,avg:78},{name:'Sara K.',xp:380,avg:72},{name:'Youssef M.',xp:310,avg:65},{name:'Fatima Z.',xp:620,avg:85},{name:'Karim B.',xp:190,avg:55}];
+
+function renderAdmin(){
+  // Users
+  const total=fakeUsers.length+(state.user.name?1:0);
+  document.getElementById('adminUsers').innerHTML=`<div class="stat-val" style="font-size:2rem;margin-bottom:.5rem">${total}</div><p style="font-size:.82rem;color:var(--text2)">Apprenants inscrits</p><p style="font-size:.82rem;color:var(--text2)">Actifs aujourd'hui : ${Math.ceil(total*0.6)}</p>`;
+  // Module stats
+  const modNames=['Lexique','Pragmatique','Compréhension','Production'];
+  const modAvgs=[72,65,58,61];
+  let ms='';modNames.forEach((n,i)=>{const c=modAvgs[i]>=70?'var(--secondary)':modAvgs[i]>=50?'#f39c12':'#e17055';ms+=`<div class="admin-bar"><span class="admin-bar-label">${n}</span><div class="admin-bar-fill"><div class="admin-bar-inner" style="width:${modAvgs[i]}%;background:${c}">${modAvgs[i]}%</div></div></div>`});
+  document.getElementById('adminModStats').innerHTML=ms;
+  // Leaderboard
+  const all=[...fakeUsers];if(state.user.name)all.push({name:state.user.name+' (vous)',xp:state.xp,avg:Math.round(MODULES.reduce((a,m)=>a+state.modules[m].bestScore,0)/MODULES.length*10)});
+  all.sort((a,b)=>b.xp-a.xp);
+  let lb='';all.forEach((u,i)=>{lb+=`<div class="admin-user-row"><div class="rank">${i+1}</div><span style="flex:1;font-weight:600;color:var(--text)">${u.name}</span><span style="color:var(--text2)">${u.xp} XP · ${u.avg}%</span></div>`});
+  document.getElementById('adminLeaderboard').innerHTML=lb}
+
+// Patch showPage to render admin
+const origShowPage=showPage;
+showPage=function(p){origShowPage(p);if(p==='admin')renderAdmin()};
+
+/* ===== ADD EXERCISE BUTTONS TO MODULES SECTION ===== */
+function addExtraButtons(){
+  const modSection=document.querySelector('.modules');if(!modSection)return;
+  let bar=document.getElementById('extraExBar');if(bar)return;
+  bar=document.createElement('div');bar.id='extraExBar';bar.style.cssText='text-align:center;margin-top:1.5rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap';
+  bar.innerHTML=`<button class="exercise-btn" onclick="openDragDrop()" style="padding:.6rem 1.5rem">🔀 Glisser-Déposer</button><button class="exercise-btn" onclick="openDictation()" style="padding:.6rem 1.5rem">🎙️ Dictée</button><button class="exercise-btn" onclick="openChatbot()" style="padding:.6rem 1.5rem">📞 Simulation d'appel</button>`;
+  modSection.appendChild(bar)}
+addExtraButtons();
+
+/* ===== OPENAI API PREPARATION ===== */
+const FOS_IA_API={
+  baseURL:'https://api.openai.com/v1',
+  model:'gpt-4',
+  endpoints:{analyzeResponse:'/chat/completions',generateFeedback:'/chat/completions',assessLevel:'/chat/completions'},
+  systemPrompt:"Vous êtes un formateur FOS spécialisé dans la formation des téléconseillers bilingues pour les centres d'appel francophones au Maroc.",
+  async callAPI(endpoint,userMsg){
+    // PLACEHOLDER - Will be activated with real API key
+    console.log('[FOS-IA API] Would call:',endpoint,'with:',userMsg);
+    return{success:false,message:'API non connectée (version démo)',data:null}},
+  async analyzeFeedback(answer,correct,context){return this.callAPI('analyzeResponse',{answer,correct,context})},
+  async getPersonalizedTip(weakModule){return this.callAPI('generateFeedback',{module:weakModule})},
+  async assessUserLevel(history){return this.callAPI('assessLevel',{history})}
+};
+window.FOS_IA_API=FOS_IA_API;
+
+/* ===== INIT ===== */
+if(state.user.name){updateStreak();checkUnlocks()}
+</script>
+</body>
+</html>
